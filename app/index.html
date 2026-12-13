@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ирис • Лабораторная 1</title>
+<style>
+body{background:#f3f4fc;color:#202344;font:17px system-ui;margin:6vh auto;padding:0 18px;max-width:570px}main{background:white;padding:6%;border-radius:24px;box-shadow:0 12px 45px #30226012}small,a{color:#5941b5}h1{font-size:32px;margin:12px 0}form{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{min-width:0;font-size:15px}input,button{font:inherit;border:1px solid #cccce0;padding:12px;border-radius:10px;width:100%;box-sizing:border-box;margin-top:6px}button{background:#5439b6;color:white;cursor:pointer;grid-column:1/-1}output{display:block;background:#eeebff;padding:16px;border-radius:12px;margin:18px 0}a{margin-right:15px}
+</style>
+<main><small>ЛАБОРАТОРНАЯ 01 · IRIS</small><h1>Какой это ирис?</h1>
+<p>Укажи размеры в сантиметрах или проверь готовый пример.</p>
+<form>
+<label>Длина чашелистика<input type="number" required min="0" step="any" value="5.1"></label>
+<label>Ширина чашелистика<input type="number" required min="0" step="any" value="3.5"></label>
+<label>Длина лепестка<input type="number" required min="0" step="any" value="1.4"></label>
+<label>Ширина лепестка<input type="number" required min="0" step="any" value="0.2"></label>
+<button>Определить вид</button></form>
+<output aria-live="polite">Здесь появится ответ модели</output>
+<a href="/health">Статус API</a><a href="/docs">Swagger</a></main>
+<script>
+const out=document.querySelector('output');
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();
+ const features=Array.from(document.querySelectorAll('input'),i=>i.valueAsNumber);
+ try{
+ const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({features})});
+ if(!r.ok)throw Error(r.status);
+ const d=await r.json();
+ out.textContent=['Setosa','Versicolor','Virginica'][d.class_id]+' · класс '+d.class_id+' · '+d.model_version;
+ }catch(err){out.textContent='Ошибка запроса к модели: '+err.message}
+}
+</script></html>

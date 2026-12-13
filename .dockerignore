@@ -1,0 +1,6 @@
+__pycache__/
+*.joblib
+*.kubeconfig
+.env
+.venv/
+.git
